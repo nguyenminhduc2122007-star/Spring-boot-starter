@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: "{\"name\": \"Ban phim co\", \"price\": 1200000}\r\n"
+auth:
+  type: noauth
+order: 1796303409046
