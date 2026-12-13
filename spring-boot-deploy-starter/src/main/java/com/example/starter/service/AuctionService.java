@@ -8,10 +8,12 @@ import com.example.starter.entity.User;
 import com.example.starter.exception.ResourceNotFoundException;
 import com.example.starter.repository.AuctionRepository;
 import com.example.starter.repository.UserRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class AuctionService {
@@ -32,8 +34,8 @@ public class AuctionService {
     }
 
     @Transactional(readOnly = true)
-    public AuctionResponse findById(Long id) {
-        Auction auction = auctionRepository.findById(id)
+    public AuctionResponse findById(@NonNull Long id) {
+        Auction auction = auctionRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phiên đấu giá với ID: " + id));
         return AuctionResponse.from(auction);
     }
@@ -44,7 +46,7 @@ public class AuctionService {
             throw new IllegalArgumentException("Thời gian kết thúc phải sau thời gian bắt đầu");
         }
         // Tạm lấy user ID 1 làm seller; sẽ lấy từ JWT ở Bước 2
-        User seller = userRepository.findById(1L)
+        User seller = userRepository.findById(Objects.requireNonNull(1L))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người bán mặc định"));
 
         Auction auction = new Auction();
@@ -67,8 +69,8 @@ public class AuctionService {
     }
 
     @Transactional
-    public AuctionResponse update(Long id, AuctionRequest request) {
-        Auction auction = auctionRepository.findById(id)
+    public AuctionResponse update(@NonNull Long id, AuctionRequest request) {
+        Auction auction = auctionRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phiên đấu giá với ID: " + id));
 
         if (!auction.canBeEdited()) {
@@ -92,10 +94,10 @@ public class AuctionService {
     }
 
     @Transactional
-    public void delete(Long id) {
-        if (!auctionRepository.existsById(id)) {
+    public void delete(@NonNull Long id) {
+        if (!auctionRepository.existsById(Objects.requireNonNull(id))) {
             throw new ResourceNotFoundException("Không tìm thấy phiên đấu giá với ID: " + id);
         }
-        auctionRepository.deleteById(id);
+        auctionRepository.deleteById(Objects.requireNonNull(id));
     }
 }

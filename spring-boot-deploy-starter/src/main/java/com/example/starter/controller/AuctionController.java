@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/auctions")
@@ -26,7 +27,7 @@ public class AuctionController {
 
     @GetMapping("/{id}")
     public AuctionResponse getById(@PathVariable Long id) {
-        return auctionService.findById(id);
+        return auctionService.findById(Objects.requireNonNull(id));
     }
 
     @PostMapping
@@ -37,12 +38,12 @@ public class AuctionController {
 
     @PutMapping("/{id}")
     public AuctionResponse update(@PathVariable Long id, @Valid @RequestBody AuctionRequest request) {
-        return auctionService.update(id, request);
+        return auctionService.update(Objects.requireNonNull(id), request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
-        auctionService.delete(id);
+        auctionService.delete(Objects.requireNonNull(id));
     }
 }

@@ -5,10 +5,12 @@ import com.example.starter.dto.UserResponse;
 import com.example.starter.entity.User;
 import com.example.starter.exception.ResourceNotFoundException;
 import com.example.starter.repository.UserRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class UserService {
@@ -27,8 +29,8 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public UserResponse findById(Long id) {
-        User user = userRepository.findById(id)
+    public UserResponse findById(@NonNull Long id) {
+        User user = userRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + id));
         return UserResponse.from(user);
     }
@@ -46,8 +48,8 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponse update(Long id, UserRequest request) {
-        User user = userRepository.findById(id)
+    public UserResponse update(@NonNull Long id, UserRequest request) {
+        User user = userRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + id));
 
         userRepository.findByEmailAndDeletedAtIsNull(request.email())
@@ -63,10 +65,10 @@ public class UserService {
     }
 
     @Transactional
-    public void delete(Long id) {
-        if (!userRepository.existsById(id)) {
+    public void delete(@NonNull Long id) {
+        if (!userRepository.existsById(Objects.requireNonNull(id))) {
             throw new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + id);
         }
-        userRepository.deleteById(id);
+        userRepository.deleteById(Objects.requireNonNull(id));
     }
 }

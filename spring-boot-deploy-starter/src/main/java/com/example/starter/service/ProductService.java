@@ -5,10 +5,12 @@ import com.example.starter.dto.ProductResponse;
 import com.example.starter.entity.Product;
 import com.example.starter.exception.ResourceNotFoundException;
 import com.example.starter.repository.ProductRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class ProductService {
@@ -27,8 +29,8 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public ProductResponse findById(Long id) {
-        Product product = productRepository.findById(id)
+    public ProductResponse findById(@NonNull Long id) {
+        Product product = productRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm với ID: " + id));
         return ProductResponse.from(product);
     }
@@ -40,10 +42,10 @@ public class ProductService {
     }
 
     @Transactional
-    public void delete(Long id) {
-        if (!productRepository.existsById(id)) {
+    public void delete(@NonNull Long id) {
+        if (!productRepository.existsById(Objects.requireNonNull(id))) {
             throw new ResourceNotFoundException("Không tìm thấy sản phẩm với ID: " + id);
         }
-        productRepository.deleteById(id);
+        productRepository.deleteById(Objects.requireNonNull(id));
     }
 }
