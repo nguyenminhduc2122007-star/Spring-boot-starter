@@ -17,7 +17,7 @@
     <description>Spring Boot Layered Architecture + Docker Deploy Starter</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>
@@ -40,6 +40,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
+            <version>42.7.12</version>
             <scope>runtime</scope>
         </dependency>
         <!-- H2 dùng cho môi trường dev chạy nhanh không cần cài DB ngoài -->

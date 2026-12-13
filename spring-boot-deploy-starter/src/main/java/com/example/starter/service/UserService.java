@@ -35,12 +35,12 @@ public class UserService {
 
     @Transactional
     public UserResponse create(UserRequest request) {
-        if (userRepository.findByEmail(request.email()).isPresent()) {
+        if (userRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("Email đã tồn tại trong hệ thống");
         }
         User user = new User();
         user.setEmail(request.email());
-        user.setPassword(request.password());
+        user.setPasswordHash(request.password()); // Sẽ mã hóa BCrypt ở Bước 2
         user.setFullName(request.fullName());
         return UserResponse.from(userRepository.save(user));
     }
@@ -50,14 +50,14 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy người dùng với ID: " + id));
 
-        userRepository.findByEmail(request.email())
-                .filter(existingUser -> !existingUser.getId().equals(id))
-                .ifPresent(existingUser -> {
+        userRepository.findByEmailAndDeletedAtIsNull(request.email())
+                .filter(existing -> !existing.getId().equals(id))
+                .ifPresent(existing -> {
                     throw new IllegalArgumentException("Email đã được sử dụng bởi tài khoản khác");
                 });
 
         user.setEmail(request.email());
-        user.setPassword(request.password());
+        user.setPasswordHash(request.password());
         user.setFullName(request.fullName());
         return UserResponse.from(userRepository.save(user));
     }

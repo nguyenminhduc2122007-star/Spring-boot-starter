@@ -2,6 +2,10 @@
 
 Dự án mẫu chuẩn cấu trúc phân tầng (Controller -> Service -> Repository -> Database) kèm cấu hình Docker sẵn sàng deploy.
 
+## Yêu cầu runtime
+- Java 25 (LTS)
+- Maven 3.9+ hoặc Docker
+
 ## 1. Cấu trúc thư mục
 - `config/`: Cấu hình CORS, Bean, Security.
 - `controller/`: Tiếp nhận HTTP Request, kiểm tra validation đầu vào (`@Valid`).
