@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "seller@example.com",
+      "password": "AuctionPass123",
+      "fullName": "Auction Seller"
+    }
+order: 4000

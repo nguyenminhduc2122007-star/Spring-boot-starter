@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auctions/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Vintage Camera Auction",
+      "description": "A well-maintained vintage film camera.",
+      "categoryId": 1,
+      "location": "Ho Chi Minh City",
+      "imageUrl": "https://example.com/vintage-camera.jpg",
+      "startingBid": 100.00,
+      "bidIncrement": 10.00,
+      "startAt": "2030-01-15T09:00:00Z",
+      "endAt": "2030-01-20T09:00:00Z"
+    }
+order: 4000

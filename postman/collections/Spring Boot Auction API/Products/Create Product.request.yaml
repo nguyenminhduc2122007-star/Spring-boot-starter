@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Vintage Camera",
+      "price": 150.00
+    }
+order: 3000

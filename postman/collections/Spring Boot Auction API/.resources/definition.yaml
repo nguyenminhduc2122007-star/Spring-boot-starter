@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  Thứ tự chạy khuyến nghị: Health Check -> Create User (cần tạo user ID 1 để làm seller mặc định) -> Create Auction -> Get Auctions.
+
+  Lưu ý: Create Auction hiện dùng cố định user ID 1 làm seller. Nếu database đã có dữ liệu, user mới tạo không nhất thiết có ID 1.
+variables:
+  baseUrl: http://localhost:8080
+  token: ""
